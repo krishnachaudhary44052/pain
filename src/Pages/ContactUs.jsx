@@ -35,9 +35,9 @@ const ContactUs = () => {
             ></iframe>
 
             <div className="contact-buttons mt-4">
-              <a href="tel:+917838400384" className="btn btn-outline-dark me-2">📞 Call Us</a>
+              <a href="tel:+918409008311" className="btn btn-outline-dark me-2">📞 Call Us</a>
               <a
-                href="https://wa.me/917838400384"
+                href="https://wa.me/918409008311"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-success"

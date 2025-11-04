@@ -57,7 +57,7 @@ const Footer = () => {
         <div className="footer-section">
           <p>Gurugram, Haryana</p>
           <a className="text-decoration-none" href="#">View Directions</a>
-          <p>+91 78384 00384</p>
+          <p>+91 8409008311</p>
           <p>contactus@gmail.com</p>
         </div>
       </div>

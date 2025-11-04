@@ -92,7 +92,7 @@ const Physiotherapy = () => {
             <div className="doctor-card">
               <User className="doctor-icon" />
               <div>
-                <h4>📌 Dr. Shally Pandey PT</h4>
+                <h4>📌 Dr. Shally Pandey</h4>
                 <p>
                   Experienced physiotherapist with expertise in orthopedic,
                   neurological, cardiac, and rheumatology rehab. <br />

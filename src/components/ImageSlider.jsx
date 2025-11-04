@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "../Styles/ImageSlider.css";
 
 const images = [
@@ -12,15 +12,16 @@ const images = [
 
 export default function ImageSlider() {
   const [startIndex, setStartIndex] = useState(0);
-  const [imagesPerPage, setImagesPerPage] = useState(4);
+  const [imagesPerPage, setImagesPerPage] = useState(3);
+  const [isPaused, setIsPaused] = useState(false);
+  const slideInterval = useRef(null);
 
-  // Update imagesPerPage based on screen width
+  // 🧠 Adjust visible images per screen size
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth <= 480) setImagesPerPage(1);
       else if (window.innerWidth <= 768) setImagesPerPage(2);
-      else if (window.innerWidth <= 1024) setImagesPerPage(2);
-      else setImagesPerPage(2);
+      else setImagesPerPage(3);
     };
 
     handleResize();
@@ -30,22 +31,40 @@ export default function ImageSlider() {
 
   const prevSlide = () => {
     setStartIndex((prev) =>
-      prev === 0 ? images.length - 1 : prev - 1
+      prev === 0 ? images.length - imagesPerPage : prev - 1
     );
   };
 
   const nextSlide = () => {
     setStartIndex((prev) =>
-      prev === images.length - 1 ? 0 : prev + 1
+      prev >= images.length - imagesPerPage ? 0 : prev + 1
     );
   };
 
+  // ⚙️ Auto-slide (pause on hover)
+  useEffect(() => {
+    if (!isPaused) {
+      slideInterval.current = setInterval(() => {
+        setStartIndex((prev) =>
+          prev >= images.length - imagesPerPage ? 0 : prev + 1
+        );
+      }, 1000);
+    }
+    return () => clearInterval(slideInterval.current);
+  }, [isPaused, imagesPerPage]);
+
   return (
-    <div className="slider-container">
+    <div
+      className="slider-container"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <h2 className="slider-heading">
-        Your Health, Our Mission.<br />
+        Your Health, Our Mission.
+        <br />
         Dedicated To Your Best Recovery
       </h2>
+
       <div className="slider-wrapper">
         <button className="slider-btn left" onClick={prevSlide}>
           &#10094;
@@ -55,7 +74,7 @@ export default function ImageSlider() {
           <div
             className="slider-track"
             style={{
-              transform: `translateX(-${(100 / imagesPerPage) * startIndex}%)`,
+              transform: `translateX(-${(100 / images.length) * startIndex}%)`,
               width: `${(100 / imagesPerPage) * images.length}%`,
             }}
           >
@@ -65,7 +84,7 @@ export default function ImageSlider() {
                 src={src}
                 alt={`slide-${index}`}
                 key={index}
-                style={{ width: `${100 / images.length}%` }}
+                style={{ width: `${100 / imagesPerPage}%` }}
               />
             ))}
           </div>
